@@ -129,6 +129,15 @@ add_library(
 	"${ROOT_DIR}/.editorconfig"
 )
 
+include(FetchContent)
+FetchContent_Declare(EmbedLicenses GIT_REPOSITORY https://github.com/alandtse/embed-licenses.git GIT_TAG v0.2.0)
+FetchContent_MakeAvailable(EmbedLicenses)
+target_embed_licenses(
+	"${PROJECT_NAME}"
+	BUNDLED "${ROOT_DIR}/external/*" "${ROOT_DIR}/licenses/*"
+	EXCLUDE args boost-build boost-cmake boost-modular-build-helper boost-uninstall boost-vcpkg-helpers catch2
+)
+
 target_compile_features(
 	"${PROJECT_NAME}"
 	PRIVATE
@@ -390,6 +399,9 @@ if(${CMAKE_BUILD_TYPE} STREQUAL Debug OR ${CMAKE_BUILD_TYPE} STREQUAL RelWithDeb
 	add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 		COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PDB_FILE:${PROJECT_NAME}> "${ZIP_DIR}/F4SE/Plugins/")
 endif()
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_BINARY_DIR}/Docs" "${ZIP_DIR}/Docs")
 
 set(TARGET_ZIP "${PROJECT_NAME}_NG-${PROJECT_VERSION}.7z")
 message("Zipping ${ZIP_DIR} to ${CMAKE_CURRENT_BINARY_DIR}/${TARGET_ZIP}.")

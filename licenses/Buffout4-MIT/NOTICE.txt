@@ -1,0 +1,2 @@
+Buffout4 is based on code under the MIT license; this is that license:
+https://github.com/clayne/Buffout4
