@@ -1,0 +1,2 @@
+src/Fixes/InteriorNavCutFix.h is based on:
+https://github.com/Deweh/EngineFixesF4

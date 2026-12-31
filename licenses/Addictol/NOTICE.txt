@@ -1,0 +1,2 @@
+src/Patches/FasterWorkshopPatch.cpp and .h are based on Addictol by perchik71 / Dear Modding FO4:
+https://github.com/Dear-Modding-FO4/Addictol

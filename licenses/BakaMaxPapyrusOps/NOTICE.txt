@@ -1,0 +1,2 @@
+src/Fixes/BakaMaxPapyrusOps.h is based on:
+https://github.com/shad0wshayd3-FO4/BakaMaxPapyrusOps
