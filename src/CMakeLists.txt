@@ -132,9 +132,10 @@ add_library(
 include(FetchContent)
 FetchContent_Declare(EmbedLicenses GIT_REPOSITORY https://github.com/alandtse/embed-licenses.git GIT_TAG v0.2.0)
 FetchContent_MakeAvailable(EmbedLicenses)
+cmake_path(GET CommonLibPath PARENT_PATH CommonLibRepo)
 target_embed_licenses(
 	"${PROJECT_NAME}"
-	BUNDLED "${ROOT_DIR}/external/*" "${ROOT_DIR}/licenses/*"
+	BUNDLED "${CommonLibRepo}" "${ROOT_DIR}/licenses/*"
 	EXCLUDE args boost-build boost-cmake boost-modular-build-helper boost-uninstall boost-vcpkg-helpers catch2
 )
 
